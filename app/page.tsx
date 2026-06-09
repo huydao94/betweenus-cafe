@@ -1,5 +1,5 @@
 'use client'
-import { useMemo } from 'react'
+import { useMemo, useEffect, useState } from 'react'
 import { format } from 'date-fns'
 import { TrendingUp, ShoppingBag, DollarSign, Users, ArrowRight, AlertTriangle } from 'lucide-react'
 import Link from 'next/link'
@@ -11,6 +11,9 @@ import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer } from 'recha
 import { format as fmtDate, subDays } from 'date-fns'
 
 export default function Dashboard() {
+  const [mounted, setMounted] = useState(false)
+  useEffect(() => setMounted(true), [])
+
   const { orders } = useOrderStore()
   const { items } = useInventoryStore()
   const { tasks, toggleComplete } = useTaskStore()
@@ -196,17 +199,21 @@ export default function Dashboard() {
           <div className="text-xl font-bold text-gray-900 mb-4">
             {formatCurrency(todayRevenue)}
           </div>
-          <ResponsiveContainer width="100%" height={100}>
-            <BarChart data={chartData} barSize={18}>
-              <XAxis dataKey="day" tick={{ fontSize: 9, fill: '#9ca3af' }} axisLine={false} tickLine={false} />
-              <YAxis hide />
-              <Tooltip
-                formatter={(value: number) => [`${value}k VND`, 'Revenue']}
-                contentStyle={{ fontSize: 11, borderRadius: 8, border: '1px solid #e5e7eb' }}
-              />
-              <Bar dataKey="revenue" fill="#3d7a5e" radius={[3, 3, 0, 0]} />
-            </BarChart>
-          </ResponsiveContainer>
+          {mounted ? (
+            <ResponsiveContainer width="100%" height={100}>
+              <BarChart data={chartData} barSize={18}>
+                <XAxis dataKey="day" tick={{ fontSize: 9, fill: '#9ca3af' }} axisLine={false} tickLine={false} />
+                <YAxis hide />
+                <Tooltip
+                  formatter={(value: number) => [`${value}k VND`, 'Revenue']}
+                  contentStyle={{ fontSize: 11, borderRadius: 8, border: '1px solid #e5e7eb' }}
+                />
+                <Bar dataKey="revenue" fill="#3d7a5e" radius={[3, 3, 0, 0]} />
+              </BarChart>
+            </ResponsiveContainer>
+          ) : (
+            <div className="h-[100px] bg-gray-50 rounded animate-pulse" />
+          )}
           <Link href="/reports" className="flex items-center gap-1 text-xs text-primary-600 font-medium mt-2 hover:underline">
             View full report <ArrowRight size={12} />
           </Link>

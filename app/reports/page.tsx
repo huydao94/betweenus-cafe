@@ -1,5 +1,5 @@
 'use client'
-import { useMemo, useState } from 'react'
+import { useMemo, useState, useEffect } from 'react'
 import { useOrderStore } from '@/lib/store/useOrderStore'
 import { formatCurrency } from '@/lib/utils'
 import { subDays, format } from 'date-fns'
@@ -9,6 +9,9 @@ import {
 import { TrendingUp, ShoppingBag, DollarSign, Star } from 'lucide-react'
 
 export default function ReportsPage() {
+  const [mounted, setMounted] = useState(false)
+  useEffect(() => setMounted(true), [])
+
   const { orders } = useOrderStore()
   const [range, setRange] = useState<7 | 30>(7)
 
@@ -94,41 +97,49 @@ export default function ReportsPage() {
         {/* Revenue chart */}
         <div className="bg-white rounded-xl border border-gray-100 p-5">
           <h2 className="text-sm font-semibold text-gray-900 mb-4">Doanh thu (nghìn VND)</h2>
-          <ResponsiveContainer width="100%" height={200}>
-            <AreaChart data={chartData}>
-              <defs>
-                <linearGradient id="revenueGradient" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="5%" stopColor="#3d7a5e" stopOpacity={0.15} />
-                  <stop offset="95%" stopColor="#3d7a5e" stopOpacity={0} />
-                </linearGradient>
-              </defs>
-              <CartesianGrid strokeDasharray="3 3" stroke="#f3f4f6" />
-              <XAxis dataKey="day" tick={{ fontSize: 10, fill: '#9ca3af' }} axisLine={false} tickLine={false} />
-              <YAxis tick={{ fontSize: 10, fill: '#9ca3af' }} axisLine={false} tickLine={false} />
-              <Tooltip
-                formatter={(value: number) => [`${value}k VND`, 'Doanh thu']}
-                contentStyle={{ fontSize: 11, borderRadius: 8, border: '1px solid #e5e7eb' }}
-              />
-              <Area type="monotone" dataKey="revenue" stroke="#3d7a5e" strokeWidth={2} fill="url(#revenueGradient)" dot={false} />
-            </AreaChart>
-          </ResponsiveContainer>
+          {mounted ? (
+            <ResponsiveContainer width="100%" height={200}>
+              <AreaChart data={chartData}>
+                <defs>
+                  <linearGradient id="revenueGradient" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="5%" stopColor="#3d7a5e" stopOpacity={0.15} />
+                    <stop offset="95%" stopColor="#3d7a5e" stopOpacity={0} />
+                  </linearGradient>
+                </defs>
+                <CartesianGrid strokeDasharray="3 3" stroke="#f3f4f6" />
+                <XAxis dataKey="day" tick={{ fontSize: 10, fill: '#9ca3af' }} axisLine={false} tickLine={false} />
+                <YAxis tick={{ fontSize: 10, fill: '#9ca3af' }} axisLine={false} tickLine={false} />
+                <Tooltip
+                  formatter={(value: number) => [`${value}k VND`, 'Doanh thu']}
+                  contentStyle={{ fontSize: 11, borderRadius: 8, border: '1px solid #e5e7eb' }}
+                />
+                <Area type="monotone" dataKey="revenue" stroke="#3d7a5e" strokeWidth={2} fill="url(#revenueGradient)" dot={false} />
+              </AreaChart>
+            </ResponsiveContainer>
+          ) : (
+            <div className="h-[200px] bg-gray-50 rounded animate-pulse" />
+          )}
         </div>
 
         {/* Orders chart */}
         <div className="bg-white rounded-xl border border-gray-100 p-5">
           <h2 className="text-sm font-semibold text-gray-900 mb-4">Số order mỗi ngày</h2>
-          <ResponsiveContainer width="100%" height={200}>
-            <BarChart data={chartData} barSize={20}>
-              <CartesianGrid strokeDasharray="3 3" stroke="#f3f4f6" />
-              <XAxis dataKey="day" tick={{ fontSize: 10, fill: '#9ca3af' }} axisLine={false} tickLine={false} />
-              <YAxis tick={{ fontSize: 10, fill: '#9ca3af' }} axisLine={false} tickLine={false} />
-              <Tooltip
-                formatter={(value: number) => [value, 'Orders']}
-                contentStyle={{ fontSize: 11, borderRadius: 8, border: '1px solid #e5e7eb' }}
-              />
-              <Bar dataKey="orders" fill="#3d7a5e" radius={[3, 3, 0, 0]} />
-            </BarChart>
-          </ResponsiveContainer>
+          {mounted ? (
+            <ResponsiveContainer width="100%" height={200}>
+              <BarChart data={chartData} barSize={20}>
+                <CartesianGrid strokeDasharray="3 3" stroke="#f3f4f6" />
+                <XAxis dataKey="day" tick={{ fontSize: 10, fill: '#9ca3af' }} axisLine={false} tickLine={false} />
+                <YAxis tick={{ fontSize: 10, fill: '#9ca3af' }} axisLine={false} tickLine={false} />
+                <Tooltip
+                  formatter={(value: number) => [value, 'Orders']}
+                  contentStyle={{ fontSize: 11, borderRadius: 8, border: '1px solid #e5e7eb' }}
+                />
+                <Bar dataKey="orders" fill="#3d7a5e" radius={[3, 3, 0, 0]} />
+              </BarChart>
+            </ResponsiveContainer>
+          ) : (
+            <div className="h-[200px] bg-gray-50 rounded animate-pulse" />
+          )}
         </div>
       </div>
 
