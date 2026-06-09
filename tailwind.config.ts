@@ -10,23 +10,34 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        primary: {
-          DEFAULT: "#3d7a5e",
-          50: "#f0f7f4",
-          100: "#d9ede6",
-          200: "#b4dace",
-          300: "#82c0aa",
-          400: "#4d9e82",
-          500: "#3d7a5e",
-          600: "#2d6249",
-          700: "#254f3b",
-          800: "#1f3f30",
-          900: "#1a3328",
+        yellow: {
+          DEFAULT: "#FFD600",
+          50: "#FFFBCC",
+          100: "#FFF599",
+          200: "#FFE733",
+          300: "#FFD600",
+          400: "#E6C000",
+          500: "#CCAA00",
         },
-        background: "#faf7f2",
-        cream: "#faf7f2",
+        ink: {
+          DEFAULT: "#0D0D0D",
+          50: "#F5F5F5",
+          100: "#E8E8E8",
+          200: "#D0D0D0",
+          500: "#666666",
+          700: "#333333",
+          900: "#0D0D0D",
+        },
+        cream: "#F0EFED",
+        red: {
+          DEFAULT: "#E63329",
+          50: "#FDECEA",
+          100: "#FBCFCC",
+          500: "#E63329",
+        },
       },
       fontFamily: {
+        mono: ["'Space Mono'", "monospace"],
         sans: ["Inter", "sans-serif"],
       },
     },

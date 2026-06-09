@@ -2,16 +2,17 @@
 @tailwind components;
 @tailwind utilities;
 
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap');
 
 :root {
-  --background: #faf7f2;
-  --foreground: #1a1a1a;
+  --yellow: #FFD600;
+  --ink: #0D0D0D;
+  --cream: #F0EFED;
 }
 
 body {
-  background-color: var(--background);
-  color: var(--foreground);
+  background-color: var(--cream);
+  color: var(--ink);
   font-family: 'Inter', sans-serif;
 }
 
@@ -19,14 +20,26 @@ body {
   box-sizing: border-box;
 }
 
-/* Custom scrollbar */
-::-webkit-scrollbar {
-  width: 4px;
+h1, h2, h3, .font-mono {
+  font-family: 'Space Mono', monospace;
 }
-::-webkit-scrollbar-track {
-  background: transparent;
+
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #ccc; border-radius: 2px; }
+
+/* Pixel border utility */
+.pixel-border {
+  border: 2px solid #0D0D0D;
+  box-shadow: 3px 3px 0px #0D0D0D;
 }
-::-webkit-scrollbar-thumb {
-  background: #d1d5db;
-  border-radius: 2px;
+
+.pixel-border-yellow {
+  border: 2px solid #0D0D0D;
+  box-shadow: 3px 3px 0px #FFD600;
+}
+
+.pixel-border-sm {
+  border: 2px solid #0D0D0D;
+  box-shadow: 2px 2px 0px #0D0D0D;
 }

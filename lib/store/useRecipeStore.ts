@@ -12,6 +12,8 @@ const SEED_RECIPES: Recipe[] = [
     category: 'Hot Coffee',
     sizes: ['8oz', '12oz', '16oz'],
     price: 55000,
+    emoji: '☕',
+    color: '#FFD600',
     ingredients: [
       { name: 'Espresso', amount: '2 shots (60ml)' },
       { name: 'Steamed Milk', amount: '10 oz (300ml)' },
@@ -32,6 +34,8 @@ const SEED_RECIPES: Recipe[] = [
     category: 'Hot Coffee',
     sizes: ['6oz', '8oz'],
     price: 55000,
+    emoji: '☕',
+    color: '#E63329',
     ingredients: [
       { name: 'Espresso', amount: '2 shots (60ml)' },
       { name: 'Steamed Milk', amount: '2 oz (60ml)' },
@@ -51,6 +55,8 @@ const SEED_RECIPES: Recipe[] = [
     category: 'Cold Coffee',
     sizes: ['12oz', '16oz'],
     price: 65000,
+    emoji: '🧊',
+    color: '#0D0D0D',
     ingredients: [
       { name: 'Coarse Ground Coffee', amount: '100g' },
       { name: 'Cold Water', amount: '700ml' },
@@ -70,6 +76,8 @@ const SEED_RECIPES: Recipe[] = [
     category: 'Tea',
     sizes: ['8oz', '12oz', '16oz'],
     price: 60000,
+    emoji: '🍵',
+    color: '#4CAF50',
     ingredients: [
       { name: 'Matcha Powder', amount: '2 tsp (6g)' },
       { name: 'Hot Water', amount: '2 oz (60ml)' },
@@ -91,6 +99,8 @@ const SEED_RECIPES: Recipe[] = [
     category: 'Hot Coffee',
     sizes: ['Single', 'Double'],
     price: 45000,
+    emoji: '⚡',
+    color: '#333333',
     ingredients: [
       { name: 'Ground Espresso', amount: '18g' },
       { name: 'Water', amount: '30ml (single) / 60ml (double)' },
@@ -109,6 +119,8 @@ const SEED_RECIPES: Recipe[] = [
     category: 'Hot Coffee',
     sizes: ['8oz', '12oz', '16oz'],
     price: 65000,
+    emoji: '🥛',
+    color: '#F5A623',
     ingredients: [
       { name: 'Espresso', amount: '2 shots (60ml)' },
       { name: 'Oat Milk', amount: '10 oz (300ml)' },
@@ -139,9 +151,7 @@ export const useRecipeStore = create<RecipeStore>()(
         })),
       updateRecipe: (id, updates) =>
         set((state) => ({
-          recipes: state.recipes.map((r) =>
-            r.id === id ? { ...r, ...updates } : r
-          ),
+          recipes: state.recipes.map((r) => r.id === id ? { ...r, ...updates } : r),
         })),
       deleteRecipe: (id) =>
         set((state) => ({

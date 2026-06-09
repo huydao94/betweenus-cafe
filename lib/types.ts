@@ -36,6 +36,8 @@ export interface Recipe {
   ingredients: RecipeIngredient[]
   steps: string[]
   price?: number
+  emoji?: string
+  color?: string
 }
 
 export interface Task {

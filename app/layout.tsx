@@ -7,14 +7,10 @@ export const metadata: Metadata = {
   description: 'The all-in-one management tool for coffee shops',
 }
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode
-}) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="vi">
-      <body className="bg-[#faf7f2]">
+      <body className="bg-cream">
         <div className="flex min-h-screen">
           <Sidebar />
           <main className="ml-56 flex-1 min-h-screen">
